@@ -1,4 +1,5 @@
 export const siteConfig = {
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ivno.in",
   name: "Ivno Herbal Cosmetics",
   tagline: "Connecting to nature.",
   whatsappNumber: "", // Configure separately if WhatsApp orders should use this number.
@@ -11,4 +12,8 @@ export const siteConfig = {
 export function whatsappLink(message: string) {
   const number = siteConfig.whatsappNumber.replace(/\D/g, "");
   return number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : "";
+}
+
+export function absoluteUrl(path = "/") {
+  return new URL(path, siteConfig.url).toString();
 }
