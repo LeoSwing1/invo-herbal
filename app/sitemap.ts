@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/lib/products";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, catalogueLive } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
@@ -19,5 +19,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...pages, ...productPages];
+  return [...pages, ...(catalogueLive ? productPages : [])];
 }

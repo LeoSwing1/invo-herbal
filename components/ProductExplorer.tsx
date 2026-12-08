@@ -41,7 +41,7 @@ export default function ProductExplorer({ initialCategory }: { initialCategory?:
       {filtered.length ? (
         <div className="product-grid">{filtered.map((product) => <ProductCard key={product.slug} product={product} />)}</div>
       ) : (
-        <div className="empty-results"><p className="eyebrow">NO MATCHES FOUND</p><h2>Try another <i>search.</i></h2><p>We couldn't find a product matching “{query}”. Try a different name or category.</p><button className="button button-dark" type="button" onClick={() => { setQuery(""); setCategory("All"); }}>Clear filters</button></div>
+        <div className="empty-results"><p className="eyebrow">NO MATCHES FOUND</p><h2>Try another <i>search.</i></h2><p>We couldn&apos;t find a product matching “{query}”. Try a different name or category.</p><button className="button button-dark" type="button" onClick={() => { setQuery(""); setCategory("All"); }}>Clear filters</button></div>
       )}
     </>
   );

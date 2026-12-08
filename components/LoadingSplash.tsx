@@ -4,13 +4,16 @@ import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site";
 
 export default function LoadingSplash() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hold = window.setTimeout(() => setLeaving(true), reducedMotion ? 450 : 1850);
-    const remove = window.setTimeout(() => setVisible(false), reducedMotion ? 650 : 2350);
+    if (reducedMotion) return;
+    try { if (sessionStorage.getItem("ivno-intro")) return; sessionStorage.setItem("ivno-intro", "1"); } catch {}
+    setVisible(true);
+    const hold = window.setTimeout(() => setLeaving(true), 350);
+    const remove = window.setTimeout(() => setVisible(false), 800);
     return () => {
       window.clearTimeout(hold);
       window.clearTimeout(remove);

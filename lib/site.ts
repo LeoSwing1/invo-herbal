@@ -2,7 +2,7 @@ export const siteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://ivno.in",
   name: "Ivno Herbal Cosmetics",
   tagline: "Connecting to nature.",
-  whatsappNumber: "", // Configure separately if WhatsApp orders should use this number.
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "", // Configure separately if WhatsApp orders should use this number.
   email: "care@ivno.in",
   phone: "9837821276",
   phoneDial: "+919837821276",
@@ -17,3 +17,5 @@ export function whatsappLink(message: string) {
 export function absoluteUrl(path = "/") {
   return new URL(path, siteConfig.url).toString();
 }
+
+export const catalogueLive = process.env.NEXT_PUBLIC_CATALOGUE_LIVE === "true";

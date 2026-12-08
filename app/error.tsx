@@ -14,8 +14,8 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
     <section className="page-hero">
       <div className="container">
         <p className="eyebrow">A TEMPORARY INTERRUPTION</p>
-        <h1>Let's try that <i>again.</i></h1>
-        <p>Something didn't load as expected. You can retry or return to the Ivno homepage.</p>
+        <h1>Let&apos;s try that <i>again.</i></h1>
+        <p>Something didn&apos;t load as expected. You can retry or return to the Ivno homepage.</p>
         <div className="hero-actions">
           <button className="button button-dark" onClick={() => reset()}><RefreshCw size={17}/> Try again</button>
           <Link className="under-link" href="/">Back to home ↗</Link>

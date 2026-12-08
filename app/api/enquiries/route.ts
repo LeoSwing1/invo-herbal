@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const to = process.env.ENQUIRY_TO_EMAIL;
     const from = process.env.ENQUIRY_FROM_EMAIL;
     if (!apiKey || !to || !from) {
-      return NextResponse.json({ error: "The enquiry service is not configured yet. Please contact Ivno through WhatsApp once the number is available." }, { status: 503 });
+      return NextResponse.json({ error: "The enquiry service is not configured yet. Please email care@ivno.in or call +91 9837821276." }, { status: 503 });
     }
 
     const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({

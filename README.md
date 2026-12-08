@@ -103,3 +103,8 @@ The remote Unsplash image URLs are used as editorial placeholders. For productio
 - Homepage editorial image now uses the generated herbal powder collage.
 - First-load splash now appears on each fresh page load, with the line “CONNECTING TO NATURE” and the supplied email/phone links.
 - Contact details: care@ivno.in and 9837821276. WhatsApp remains separately configurable because a call number does not automatically confirm WhatsApp availability.
+
+## Pre-launch and validation
+The catalogue is hidden by default. Set `NEXT_PUBLIC_CATALOGUE_LIVE=true` and rebuild only after approving photography, pricing, pack sizes and product information. Configure `NEXT_PUBLIC_WHATSAPP_NUMBER` with the approved international number. Existing Resend settings remain required for enquiry delivery.
+
+The GitHub Actions validation workflow runs dependency installation, lint, TypeScript and production build on pushes and pull requests. Require its passing status before merging/deploying. Local dependency installation was unavailable during this revision; full build and browser visual verification remain outstanding.
