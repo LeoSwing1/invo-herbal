@@ -3,46 +3,24 @@
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/lib/site";
 
-/**
- * Shows once per session. The <html class="splash-active"> flag is set by a
- * blocking script in the document head, so repeat views never flash it.
- * On exit it fires "invo:ready", which the hero waits for before revealing.
- */
 export default function LoadingSplash() {
-  const [present, setPresent] = useState(true);
+  const [visible, setVisible] = useState(true);
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add("splash-js");
-    const announce = () => window.dispatchEvent(new Event("invo:ready"));
-
-    if (!root.classList.contains("splash-active")) {
-      setPresent(false);
-      announce();
-      return;
-    }
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hold = window.setTimeout(() => setLeaving(true), reduced ? 300 : 1900);
-    const finish = window.setTimeout(() => {
-      root.classList.remove("splash-active");
-      setPresent(false);
-      announce();
-    }, reduced ? 500 : 2460);
-
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hold = window.setTimeout(() => setLeaving(true), reducedMotion ? 450 : 1850);
+    const remove = window.setTimeout(() => setVisible(false), reducedMotion ? 650 : 2350);
     return () => {
       window.clearTimeout(hold);
-      window.clearTimeout(finish);
-      root.classList.remove("splash-active");
-      root.classList.remove("splash-js");
+      window.clearTimeout(remove);
     };
   }, []);
 
-  if (!present) return null;
+  if (!visible) return null;
 
   return (
-    <div className={`loading-splash${leaving ? " is-leaving" : ""}`} role="status" aria-label="Loading Invo Herbal Cosmetics">
+    <div className={`loading-splash${leaving ? " is-leaving" : ""}`} role="status" aria-label="Loading Ivno Herbal Cosmetics">
       <div className="splash-content">
         <div className="splash-emblem" aria-hidden="true">
           <svg viewBox="0 0 100 100" fill="none">
@@ -51,10 +29,10 @@ export default function LoadingSplash() {
             <path d="M39 73H61" />
           </svg>
         </div>
-        <p className="splash-wordmark">INVO</p>
+        <p className="splash-wordmark">IVNO</p>
         <p className="splash-subtitle">HERBAL COSMETICS</p>
         <span className="splash-rule" aria-hidden="true"><i /></span>
-        <p className="splash-tagline">{siteConfig.taglineCaps}</p>
+        <p className="splash-tagline">CONNECTING TO NATURE</p>
         <div className="splash-contact">
           <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
           <a href={`tel:${siteConfig.phoneDial}`}>Call {siteConfig.phone}</a>

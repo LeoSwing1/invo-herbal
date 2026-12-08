@@ -39,7 +39,7 @@ export async function POST(request: Request) {
     const to = process.env.ENQUIRY_TO_EMAIL;
     const from = process.env.ENQUIRY_FROM_EMAIL;
     if (!apiKey || !to || !from) {
-      return NextResponse.json({ error: "The enquiry service is not configured yet. Please contact Invo through WhatsApp once the number is available." }, { status: 503 });
+      return NextResponse.json({ error: "The enquiry service is not configured yet. Please contact Ivno through WhatsApp once the number is available." }, { status: 503 });
     }
 
     const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
@@ -51,7 +51,7 @@ export async function POST(request: Request) {
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from, to: [to], reply_to: email || undefined,
-        subject: `Invo website enquiry — ${type}`,
+        subject: `Ivno website enquiry — ${type}`,
         html: `<h2>New website enquiry</h2><p><b>Name:</b> ${escapeHtml(name)}</p><p><b>Phone:</b> ${escapeHtml(phone)}</p><p><b>Email:</b> ${escapeHtml(email || "Not provided")}</p><p><b>Enquiry type:</b> ${escapeHtml(type)}</p><p><b>Product:</b> ${escapeHtml(product)}</p><p><b>Message:</b><br/>${escapeHtml(message || "No message provided").replace(/\n/g, "<br/>")}</p>`,
       }),
     });

@@ -11,7 +11,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <span className="image-label">{product.category.toUpperCase()}</span>
         <span className="product-image-arrow"><ArrowUpRight size={19}/></span>
       </div>
-      <div className="product-meta"><span>{product.category}</span><span>INVO / {product.slug.toUpperCase()}</span></div>
+      <div className="product-meta"><span>{product.category}</span><span>IVNO / {product.slug.toUpperCase()}</span></div>
       <h3>{product.name}</h3>
       <p>{product.shortDescription}</p>
       <span className="text-link">Discover product <ArrowUpRight size={14}/></span>

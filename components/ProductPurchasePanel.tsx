@@ -13,7 +13,7 @@ export default function ProductPurchasePanel({ product }: { product: Product }) 
   const href = whatsappLink(message);
 
   return <>
-    <div className="price-placeholder"><strong>{priceText}</strong><span>{selected?.price == null ? "Price will be updated once confirmed by Invo." : "Inclusive/exclusive of applicable taxes to be confirmed."}</span></div>
+    <div className="price-placeholder"><strong>{priceText}</strong><span>{selected?.price == null ? "Price will be updated once confirmed by Ivno." : "Inclusive/exclusive of applicable taxes to be confirmed."}</span></div>
     <div className="size-block"><h3>Choose pack size</h3><div className="size-options" role="group" aria-label="Choose pack size">
       {product.sizes.map((size, index) => <button key={size.label} type="button" className={selectedIndex === index ? "size-option selected" : "size-option"} onClick={() => setSelectedIndex(index)} aria-pressed={selectedIndex === index}><strong>{size.label}</strong><span>{size.price === null ? "Price pending" : `₹${size.price}`}</span></button>)}
     </div></div>

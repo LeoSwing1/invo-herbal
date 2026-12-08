@@ -22,7 +22,7 @@ export default function EnquiryForm() {
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Unable to send your enquiry.");
       setState("success");
-      setMessage("Thank you. Your enquiry has been sent to the Invo team.");
+      setMessage("Thank you. Your enquiry has been sent to the Ivno team.");
       form.reset();
     } catch (error) {
       setState("error");
