@@ -29,8 +29,8 @@ export default function Lines({
 
     if (onLoad) {
       if (document.documentElement.classList.contains("splash-active")) {
-        window.addEventListener("invo:ready", show, { once: true });
-        return () => window.removeEventListener("invo:ready", show);
+        window.addEventListener("ivno:ready", show, { once: true });
+        return () => window.removeEventListener("ivno:ready", show);
       }
       const timer = window.setTimeout(show, 80);
       return () => window.clearTimeout(timer);

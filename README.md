@@ -1,110 +1,100 @@
 # Ivno Herbal Cosmetics — Phase 1
 
-A mobile-first premium catalogue website built with Next.js App Router, React and Tailwind CSS v4. Phase 1 is a catalogue and enquiry experience; it intentionally has no cart, checkout or payment gateway.
+A mobile-first catalogue website built with Next.js App Router, React 19 and Tailwind CSS v4.
+Phase 1 is catalogue and enquiry only: no cart, no checkout, no payment gateway.
 
-## Run locally
-
-Requirements: Node.js 20.9+.
+Tagline: **Make every day better via nature.**
 
 ```bash
-npm install
-npm run dev
+npm install     # Node.js 20.9+
+npm run dev     # http://localhost:3000
+npm run build   # production build
+npm run lint
 ```
 
-Open http://localhost:3000.
+## Structure
 
-## Project structure
+| Path | Purpose |
+| --- | --- |
+| `app/` | Home, catalogue, product detail, About, Contact, 404 and error routes |
+| `app/api/enquiries/` | Server endpoint for the contact form |
+| `components/` | Header, footer, product card, enquiry form, and the design system pieces below |
+| `lib/products.ts` | Single source of truth for all 11 catalogue entries |
+| `lib/site.ts` | Brand contact details and WhatsApp settings |
+| `public/images/` | Product and hero imagery (placeholders until the shoot) |
 
-- `app/` — homepage, product catalogue, dynamic product details, About and Contact routes
-- `components/` — shared navigation, footer, product card, enquiry form and WhatsApp control
-- `lib/products.ts` — single source of truth for the 11 catalogue entries, ingredients, descriptions, sizes and prices
-- `lib/site.ts` — centralized brand contact and WhatsApp settings
-- `public/images/` — temporary editable SVG product and hero placeholders
+## Design system — "The Sieve"
+
+Everything Ivno sells is a *ground* botanical, so the visual language is taken from the product
+itself: sieve meshes, concentric grind rings, mortar arcs and settling particles.
+
+- **Type** — Fraunces (variable soft serif, optical sizing) for display; Instrument Sans for text.
+- **Colour** — deepened botanical base (`--bark`, `--forest`, `--moss`, `--sage`) on warm paper,
+  with an indigo accent (`--indigo: #36457a`) drawn from the Indigo Powder in the catalogue.
+  All tokens live in `:root` at the top of the atelier section in `app/globals.css`.
+- **Shapes** — `components/Sieve.tsx` renders three abstract variants (`rings`, `mesh`, `arc`)
+  used as hero layers, card accents and page-hero marks.
+- **Texture** — `components/GrainOverlay.tsx` is a single fixed SVG grain layer at 4% opacity.
+
+### Motion
+
+One easing (`--ease`), one duration scale, and one orchestrated page-load moment.
+
+| Piece | Behaviour |
+| --- | --- |
+| `LoadingSplash` | Shows once per session. A blocking head script sets `html.splash-active` before paint, so repeat views never flash it. On exit it fires `ivno:ready`. |
+| `Lines` | The page's single reveal gesture — each line rises out of its own mask. `onLoad` waits for `ivno:ready` instead of animating behind the splash. |
+| `Motes` | Nine powder particles drifting up the hero. The only ambient motion on the page. |
+| `Settle` | Seven particles falling into a rule, used as the section transition. |
+| `ScrollProgress` | Indigo hairline, rAF-throttled. |
+| `HeroLight` | Moves the hero's soft light toward the pointer. Pointer devices only. |
+| `Reveal` | Retained for section and card staggering. |
+
+Every one of these is disabled under `prefers-reduced-motion`. The splash also has a CSS-only
+failsafe (`html.splash-active:not(.splash-js)`) so it clears itself if the bundle never hydrates.
+No animation library is used; motion adds roughly 1 kB to the homepage bundle.
+
+## Domain, SEO and sharing
+
+Primary domain: **https://www.ivno.in**. It is read from `NEXT_PUBLIC_SITE_URL` with that value as the
+fallback, so a domain change is one environment variable, not a code edit.
+
+- `app/sitemap.ts` emits all 15 URLs (home, products, about, contact + 11 product pages) at `/sitemap.xml`.
+- `app/robots.ts` allows everything except `/api/`, and points at the sitemap.
+- `metadataBase`, per-page canonicals, and OG/Twitter cards are set on every route.
+- `components/StructuredData.tsx` renders Organization schema site-wide, plus Product and
+  BreadcrumbList schema on each product page. Product `offers` are deliberately omitted until real
+  prices exist — fabricated prices in schema are a Merchant Center violation.
+- `public/og.jpg` (1200x630) is the link-preview image. Regenerate it once real photography and the
+  logo arrive.
+
+Still to add when available: the Search Console verification token (there is a commented slot in
+`app/layout.tsx`), GA4, and the Meta Pixel.
 
 ## Before launch
 
-1. Add the official logo and replace the temporary text wordmark in `components/Header.tsx` and `components/Footer.tsx`.
-2. Set `whatsappNumber` in `lib/site.ts` to the business number in international format, digits only (for example `919876543210`).
-3. Replace placeholder email/phone and add the official Instagram URL.
-4. Confirm every product's actual ingredients, approved descriptions, directions, warnings, pack sizes and price in `lib/products.ts`. Current null prices intentionally display as pending.
-5. Replace the SVG placeholders in `public/images/` with professional product photography, retaining the filenames or updating the product data paths.
-6. Connect `EnquiryForm.tsx` to a real backend, CRM or form provider. It currently validates the UI and shows a demo confirmation only; it does not transmit or store enquiries.
-7. Update `metadataBase` in `app/layout.tsx` to the production domain and configure analytics, Search Console, sitemap and robots rules.
-8. Review all product, cosmetic labelling, privacy, terms, shipping and returns content with the business before publishing.
+1. **Set `whatsappNumber`** in `lib/site.ts` (international format, digits only, e.g. `919837821276`).
+   Until it is set, `whatsappLink()` returns an empty string and the floating WhatsApp button and
+   product WhatsApp CTA do not render at all.
+2. **Configure the enquiry endpoint** — copy `.env.example` to `.env.local` and set `RESEND_API_KEY`,
+   `ENQUIRY_TO_EMAIL` and `ENQUIRY_FROM_EMAIL` against a Resend-verified sending domain. Until then the
+   endpoint returns an honest 503 rather than pretending to accept submissions.
+3. **Add the logo** — the header, footer and splash use a text wordmark.
+4. **Confirm product data** in `lib/products.ts`: real ingredients, approved descriptions, directions,
+   warnings, pack sizes and prices. Prices are `null` and render as pending; they are never invented.
+   Ubtan, 5-in-1, Herbal Hair Care and Herbal Face Pack carry internal notes where the formulation or
+   the product-versus-range question still needs answering.
+5. **Replace product photography** in `public/images/products/`, keeping the filenames.
+6. **Add a privacy policy and terms page** — Meta requires a privacy policy URL for lead-gen campaigns.
+7. **Add a rate limiter** on `/api/enquiries` before promoting the form widely.
+8. **Fill the address fields** in `lib/site.ts` to upgrade Organization schema to LocalBusiness, and to
+   match the Google Business Profile.
+9. **Review all product, cosmetic-labelling, privacy, shipping and returns copy** with the business.
 
-## Product data notes
-
-- All 11 requested catalogue entries are included.
-- Multiple pack-size placeholders are present (100 g, 200 g, 500 g); replace them with each product's confirmed sizes.
-- Prices are `null` until supplied and are never fabricated.
-- Ubtan, 5-in-1 and range-level entries contain explicit internal notes where formulation/category clarification is required.
-- No unverified therapeutic, hair-growth or medical claims are made.
+No therapeutic, hair-growth or medical claims are made anywhere in the content.
 
 ## Phase 2 readiness
 
-Products are data-driven and have stable slugs, categories, image paths, and arrays of pack-size/price records. This provides a clean base for adding cart, checkout, payments, shipping and inventory later without replacing the catalogue UI. Those commerce features are not enabled in Phase 1.
-
-## Latest development updates
-
-- Added live product search and category filters to the catalogue.
-- Added an interactive pack-size selector on product detail pages; the selected size is included in the WhatsApp enquiry message when the business number is configured.
-- Removed the example.com metadata base so the production domain can be added when the domain is confirmed.
-
-## Current integration status
-
-The catalogue and product interactions are frontend-ready. WhatsApp links remain inactive until the official number is entered in `lib/site.ts`. The contact form is still a demo UI and must be connected to an approved submission endpoint before launch. Product prices and pack sizes are placeholders and must be verified by Ivno.
-
-## Latest implementation pass
-
-- Added branded 404 and recoverable error pages.
-- Removed the unverified example business email from customer-facing contact areas; it now displays a clear pending state until the official email is supplied.
-- Kept logo replacement centralized in the shared header/footer so the final identity can be integrated without rebuilding page layouts.
-
-## Build verification
-
-`npm install` could not complete in the current build environment because the install process timed out. Run `npm install` in a Node.js 20.9+ environment with package registry access, then run `npm run build` and `npm run lint` before deployment.
-
-## Enquiry backend setup
-
-The contact form now posts to `/api/enquiries`. The server validates and sanitizes the submitted fields, checks a hidden honeypot field, and sends the enquiry through Resend. It does not store customer details in a database.
-
-1. Copy `.env.example` to `.env.local`.
-2. Create a Resend account and API key.
-3. Verify the sending domain with Resend.
-4. Set `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, and `ENQUIRY_FROM_EMAIL` in the deployment environment.
-5. Submit a real test enquiry after deployment and verify delivery and reply-to behaviour.
-
-Until these environment variables are configured, the endpoint deliberately returns a clear service-not-configured response; it does not pretend to accept or store submissions. For a high-volume public launch, add an edge-compatible rate limiter (for example, Upstash Redis) and monitoring before promoting the form widely.
-
-## Current implementation pass
-
-- Refined the homepage with a premium editorial hero, category discovery cards, product collection section, ingredient story and conversion-focused contact section.
-- Improved mobile layouts and added reduced-motion support.
-- Added a real server-side enquiry endpoint using Resend, with field validation, HTML escaping and a honeypot field.
-- Added category-aware catalogue links from the homepage.
-- Removed internal editorial notes from public product detail pages.
-- No logo, real product photography, prices, WhatsApp number or third-party credentials have been fabricated.
-
-## Motion and editorial imagery pass
-
-- Added lightweight IntersectionObserver-based reveal transitions for homepage sections, category cards, product cards and product detail content. No animation library was added, keeping the bundle lean.
-- Added a continuously moving botanical marquee, staggered hero typography, slow hero-image movement, orbital accents, floating stamp, image zoom and refined hover states.
-- Added reduced-motion handling so users who request reduced motion see static content without scroll-triggered delays.
-- Added editorial botanical/skincare imagery from the Unsplash image CDN as temporary mood imagery. These are not Ivno product-packaging photographs and are labelled as botanical inspiration; replace them with licensed brand photography before launch.
-- Product cards and detail pages retain clear copy that actual product packaging photography is still to follow.
-
-## Visual asset note
-
-The remote Unsplash image URLs are used as editorial placeholders. For production, download and optimize appropriately licensed assets into `public/images/` or replace them with Ivno's commissioned product photographs to avoid third-party hotlink dependency.
-
-
-## Latest content updates
-- Product catalogue and detail pages now use dedicated powder-and-botanical WebP images in `public/images/products/`.
-- Homepage editorial image now uses the generated herbal powder collage.
-- First-load splash now appears on each fresh page load, with the line “CONNECTING TO NATURE” and the supplied email/phone links.
-- Contact details: care@ivno.in and 9837821276. WhatsApp remains separately configurable because a call number does not automatically confirm WhatsApp availability.
-
-## Pre-launch and validation
-The catalogue is hidden by default. Set `NEXT_PUBLIC_CATALOGUE_LIVE=true` and rebuild only after approving photography, pricing, pack sizes and product information. Configure `NEXT_PUBLIC_WHATSAPP_NUMBER` with the approved international number. Existing Resend settings remain required for enquiry delivery.
-
-The GitHub Actions validation workflow runs dependency installation, lint, TypeScript and production build on pushes and pull requests. Require its passing status before merging/deploying. Local dependency installation was unavailable during this revision; full build and browser visual verification remain outstanding.
+Products are data-driven with stable slugs, categories, image paths and arrays of pack-size/price
+records. Cart, checkout, payments, shipping and inventory can be added without replacing the
+catalogue UI or the design system.

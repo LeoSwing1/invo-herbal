@@ -17,7 +17,7 @@ export function OrganizationSchema() {
         url: siteConfig.url,
         slogan: siteConfig.tagline,
         description:
-          "Invo Herbal Cosmetics offers a range of herbal powders and personal-care essentials inspired by traditional botanical ingredients.",
+          "Ivno Herbal Cosmetics offers a range of herbal powders and personal-care essentials inspired by traditional botanical ingredients.",
         email: siteConfig.email,
         telephone: siteConfig.phoneDial,
         ...(sameAs.length ? { sameAs } : {}),

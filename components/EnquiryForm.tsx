@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { catalogueLive } from "@/lib/site";
 import { products } from "@/lib/products";
 
 type FormState = "idle" | "sending" | "success" | "error";
 
-export default function EnquiryForm({ initialProduct = "Not sure yet", initialSize = "" }: { initialProduct?: string; initialSize?: string }) {
+export default function EnquiryForm() {
   const [state, setState] = useState<FormState>("idle");
   const [message, setMessage] = useState("");
 
@@ -41,8 +40,8 @@ export default function EnquiryForm({ initialProduct = "Not sure yet", initialSi
         <label>Email address <em>Optional</em><input name="email" type="email" maxLength={160} placeholder="you@example.com" autoComplete="email" /></label>
         <label>Enquiry type<select name="type" defaultValue="Individual enquiry"><option>Individual enquiry</option><option>Wholesale enquiry</option><option>Distribution enquiry</option></select></label>
       </div>
-      <label>Product of interest<select name="product" defaultValue={catalogueLive && products.some(p => p.name === initialProduct) ? initialProduct : "Not sure yet"}><option>Not sure yet</option>{catalogueLive && products.map((product) => <option key={product.slug}>{product.name}</option>)}</select></label>
-      <label>Your message<textarea name="message" defaultValue={catalogueLive && initialSize ? `Interested in pack size: ${initialSize}` : ""} rows={4} maxLength={3000} placeholder="Tell us what you are looking for..." /></label>
+      <label>Product of interest<select name="product" defaultValue="Not sure yet"><option>Not sure yet</option>{products.map((product) => <option key={product.slug}>{product.name}</option>)}</select></label>
+      <label>Your message<textarea name="message" rows={4} maxLength={3000} placeholder="Tell us what you are looking for..." /></label>
       <label className="form-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
       <button className="button button-dark" type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send enquiry"} <span>↗</span></button>
       {message && <p className={`form-note ${state === "error" ? "form-error" : ""}`} role="status">{message}</p>}

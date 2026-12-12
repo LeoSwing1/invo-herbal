@@ -1,12 +1,19 @@
+const fallbackUrl = "https://www.ivno.in";
+
 export const siteConfig = {
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://ivno.in",
   name: "Ivno Herbal Cosmetics",
-  tagline: "Connecting to nature.",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "", // Configure separately if WhatsApp orders should use this number.
+  tagline: "Make every day better via nature.",
+  taglineCaps: "MAKE EVERY DAY BETTER VIA NATURE",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || fallbackUrl).replace(/\/$/, ""),
+  whatsappNumber: "", // Configure separately if WhatsApp orders should use this number.
   email: "care@ivno.in",
   phone: "9837821276",
   phoneDial: "+919837821276",
   instagramUrl: "",
+  addressLocality: "",
+  addressRegion: "",
+  postalCode: "",
+  country: "IN",
 };
 
 export function whatsappLink(message: string) {
@@ -15,7 +22,5 @@ export function whatsappLink(message: string) {
 }
 
 export function absoluteUrl(path = "/") {
-  return new URL(path, siteConfig.url).toString();
+  return `${siteConfig.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
-
-export const catalogueLive = process.env.NEXT_PUBLIC_CATALOGUE_LIVE === "true";
