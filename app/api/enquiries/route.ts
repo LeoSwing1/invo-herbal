@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
@@ -6,6 +7,7 @@ const allowedTypes = new Set([
   "Individual enquiry", "Wholesale enquiry", "Distribution enquiry",
   "Quote request", "Bulk order quote",
 ]);
+
 const allowedProducts = new Set([
   "Not sure yet", "Amla Powder", "Reetha Powder", "Shikakai Powder", "Brahmi Powder",
   "Bhringraj Powder", "Ubtan", "Multani Mitti", "5-in-1 Herbal Blend", "Herbal Hair Care",
@@ -16,9 +18,16 @@ function clean(value: unknown, max = 3000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char);
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+
+    // Honeypot: silently accept and discard.
     if (clean(body.website, 200)) return NextResponse.json({ ok: true });
 
     const name = clean(body.name, 100);
@@ -26,9 +35,9 @@ export async function POST(request: Request) {
     const email = clean(body.email, 160);
     const type = clean(body.type, 50);
     const product = clean(body.product, 100);
-    const message = clean(body.message, 3000);
     const quantity = clean(body.quantity, 60);
     const city = clean(body.city, 80);
+    const message = clean(body.message, 3000);
 
     if (name.length < 2 || !/^[+()\d\s.-]{7,20}$/.test(phone)) {
       return NextResponse.json({ error: "Please enter a valid name and phone number." }, { status: 400 });
@@ -40,29 +49,55 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Please select a valid enquiry type and product." }, { status: 400 });
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const to = process.env.ENQUIRY_TO_EMAIL;
-    const from = process.env.ENQUIRY_FROM_EMAIL;
-    if (!apiKey || !to || !from) {
-      return NextResponse.json({ error: "The enquiry service is not configured yet. Please contact Ivno through WhatsApp once the number is available." }, { status: 503 });
+    const host = process.env.SMTP_HOST;
+    const port = Number(process.env.SMTP_PORT || 465);
+    const user = process.env.SMTP_USER;
+    const pass = process.env.SMTP_PASSWORD;
+    const to = process.env.ENQUIRY_TO_EMAIL || user;
+
+    if (!host || !user || !pass || !to) {
+      return NextResponse.json(
+        { error: "The enquiry service is not configured yet. Please contact us on WhatsApp or by phone." },
+        { status: 503 },
+      );
     }
 
-    const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    })[char] ?? char);
-
-    const delivery = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from, to: [to], reply_to: email || undefined,
-        subject: `Ivno website enquiry — ${type}`,
-        html: `<h2>New website enquiry</h2><p><b>Name:</b> ${escapeHtml(name)}</p><p><b>Phone:</b> ${escapeHtml(phone)}</p><p><b>Email:</b> ${escapeHtml(email || "Not provided")}</p><p><b>Enquiry type:</b> ${escapeHtml(type)}</p><p><b>Product:</b> ${escapeHtml(product)}</p><p><b>Quantity:</b> ${escapeHtml(quantity || "Not specified")}</p><p><b>City:</b> ${escapeHtml(city || "Not specified")}</p><p><b>Message:</b><br/>${escapeHtml(message || "No message provided").replace(/\n/g, "<br/>")}</p>`,
-      }),
+    const transport = nodemailer.createTransport({
+      host,
+      port,
+      secure: port === 465, // 465 = implicit TLS, 587 = STARTTLS
+      auth: { user, pass },
     });
-    if (!delivery.ok) return NextResponse.json({ error: "We couldn't send your enquiry right now. Please try again shortly." }, { status: 502 });
+
+    const rows: [string, string][] = [
+      ["Name", name],
+      ["Phone", phone],
+      ["Email", email || "Not provided"],
+      ["Enquiry type", type],
+      ["Product", product],
+      ["Quantity", quantity || "Not specified"],
+      ["City", city || "Not specified"],
+    ];
+
+    await transport.sendMail({
+      from: `"Ivno Website" <${user}>`,
+      to,
+      replyTo: email || undefined,
+      subject: `Ivno website — ${type}${product !== "Not sure yet" ? ` — ${product}` : ""}`,
+      text: [...rows.map(([k, v]) => `${k}: ${v}`), "", "Message:", message || "No message provided"].join("\n"),
+      html: `<h2 style="font-family:Georgia,serif">New website enquiry</h2>
+        <table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">
+        ${rows.map(([k, v]) => `<tr><td style="padding:4px 14px 4px 0;color:#555">${k}</td><td style="padding:4px 0"><b>${escapeHtml(v)}</b></td></tr>`).join("")}
+        </table>
+        <p style="font-family:Arial,sans-serif;font-size:14px"><b>Message:</b><br/>${escapeHtml(message || "No message provided").replace(/\n/g, "<br/>")}</p>`,
+    });
+
     return NextResponse.json({ ok: true });
-  } catch {
-    return NextResponse.json({ error: "Please check your details and try again." }, { status: 400 });
+  } catch (error) {
+    console.error("Enquiry delivery failed:", error);
+    return NextResponse.json(
+      { error: "We couldn't send your enquiry right now. Please try WhatsApp or call us." },
+      { status: 502 },
+    );
   }
 }

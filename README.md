@@ -71,24 +71,45 @@ fallback, so a domain change is one environment variable, not a code edit.
 Still to add when available: the Search Console verification token (there is a commented slot in
 `app/layout.tsx`), GA4, and the Meta Pixel.
 
+## Email / enquiry delivery
+
+The contact form and the quote dialog both post to `/api/enquiries`, which sends over SMTP using
+Professional Email powered by Titan (the GoDaddy mailbox on `ivno.in`). No third-party email service
+is involved — one less account and one less set of DNS records.
+
+Set these in Vercel -> Settings -> Environment Variables, then redeploy:
+
+```
+SMTP_HOST=smtp.titan.email
+SMTP_PORT=465
+SMTP_USER=care@ivno.in
+SMTP_PASSWORD=<mailbox or application password>
+ENQUIRY_TO_EMAIL=care@ivno.in
+```
+
+**Before this works:** open Titan webmail -> Settings -> Configure 3rd party apps and enable
+third-party access. SMTP authentication fails without it. Port 465 uses implicit TLS; 587 with
+STARTTLS also works if 465 is blocked.
+
+Until the variables are set the endpoint returns an honest 503 and the form tells the visitor to use
+WhatsApp or phone. It never pretends a message was delivered.
+
 ## Before launch
 
-1. **Set `whatsappNumber`** in `lib/site.ts` (international format, digits only, e.g. `919837821276`).
-   Until it is set, `whatsappLink()` returns an empty string and the floating WhatsApp button and
-   product WhatsApp CTA do not render at all.
-2. **Configure the enquiry endpoint** — copy `.env.example` to `.env.local` and set `RESEND_API_KEY`,
-   `ENQUIRY_TO_EMAIL` and `ENQUIRY_FROM_EMAIL` against a Resend-verified sending domain. Until then the
-   endpoint returns an honest 503 rather than pretending to accept submissions.
-3. **Add the logo** — the header, footer and splash use a text wordmark.
-4. **Confirm product data** in `lib/products.ts`: real ingredients, approved descriptions, directions,
+1. **Configure SMTP** as above, then submit a real test enquiry and confirm it lands in the inbox.
+2. **Confirm product data** in `lib/products.ts`: real ingredients, approved descriptions, directions,
    warnings, pack sizes and prices. Prices are `null` and render as pending; they are never invented.
    Ubtan, 5-in-1, Herbal Hair Care and Herbal Face Pack carry internal notes where the formulation or
    the product-versus-range question still needs answering.
-5. **Replace product photography** in `public/images/products/`, keeping the filenames.
-6. **Add a privacy policy and terms page** — Meta requires a privacy policy URL for lead-gen campaigns.
-7. **Add a rate limiter** on `/api/enquiries` before promoting the form widely.
-8. **Fill the address fields** in `lib/site.ts` to upgrade Organization schema to LocalBusiness, and to
+3. **Replace product photography** in `public/images/products/`, keeping the filenames. Each product
+   uses three files: `<slug>.webp`, `<slug>-detail.webp` and `<slug>-tone.webp`. The current detail and
+   tone images are derived from the main photo and should be replaced by real shots from the shoot.
+4. **Add the logo** — the header, footer and splash use a text wordmark with the Ivno monogram.
+5. **Add a privacy policy and terms page** — Meta requires a privacy policy URL for lead-gen campaigns.
+6. **Add a rate limiter** on `/api/enquiries` before promoting the form widely.
+7. **Fill the address fields** in `lib/site.ts` to upgrade Organization schema to LocalBusiness, and to
    match the Google Business Profile.
+8. **Add the Search Console token, GA4 and the Meta Pixel** when available.
 9. **Review all product, cosmetic-labelling, privacy, shipping and returns copy** with the business.
 
 No therapeutic, hair-growth or medical claims are made anywhere in the content.
