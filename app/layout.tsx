@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import LoadingSplash from "@/components/LoadingSplash";
 import GrainOverlay from "@/components/GrainOverlay";
+import Assistant from "@/components/Assistant";
+import HotlineBar from "@/components/HotlineBar";
 import ScrollProgress from "@/components/ScrollProgress";
 import { OrganizationSchema } from "@/components/StructuredData";
 import { siteConfig } from "@/lib/site";
@@ -68,6 +70,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
+        <Assistant />
+        <HotlineBar />
         <GrainOverlay />
       </body>
     </html>

@@ -442,3 +442,125 @@ html.splash-active:not(.splash-js) .loading-splash{animation:splash-failsafe 3.2
   .detail-layout .detail-copy h1:after{animation:none;transform:none}
   .desktop-nav a:after{transition:none}
 }
+
+/* ============================================================================
+   Enquiry layer — quote dialog, assistant, hotline bar, shipping, gallery
+   ========================================================================== */
+
+/* ---------- Secondary button variants ----------------------------------- */
+.button-outline{background:transparent;color:var(--fern);box-shadow:inset 0 0 0 1px rgba(199,210,182,.42)}
+.button-outline:before{background:var(--fern)}
+.button-outline:hover{color:var(--bark)}
+.button-outline-light{background:transparent;color:var(--chalk);box-shadow:inset 0 0 0 1px rgba(241,239,228,.4)}
+.button-outline-light:before{background:var(--chalk)}
+.button-outline-light:hover{color:var(--forest)}
+.cta-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* ---------- Shipping band ----------------------------------------------- */
+.shipping-band{background:var(--chalk);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.shipping-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.shipping-grid>div{display:flex;gap:14px;align-items:flex-start}
+.shipping-grid span{flex:none;width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);
+  color:var(--moss);background:var(--paper)}
+.shipping-grid strong{display:block;font-size:13.5px;letter-spacing:-.01em;color:var(--ink)}
+.shipping-grid p{margin:3px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+/* ---------- Quote dialog ------------------------------------------------- */
+.quote-dialog{border:0;padding:0;max-width:640px;width:calc(100% - 32px);background:var(--paper);
+  color:var(--ink);box-shadow:0 30px 90px rgba(12,28,20,.32);padding:34px 34px 30px}
+.quote-dialog::backdrop{background:rgba(10,24,17,.58);backdrop-filter:blur(3px)}
+.quote-dialog h2{margin:6px 0 10px;font-size:clamp(26px,3.4vw,34px)}
+.quote-close{position:absolute;top:14px;right:14px;background:none;border:0;cursor:pointer;color:var(--muted);
+  width:34px;height:34px;display:grid;place-items:center;transition:color var(--t-fast) var(--ease)}
+.quote-close:hover{color:var(--indigo)}
+.quote-lede{color:var(--muted);font-size:14px;line-height:1.65;max-width:52ch;margin-bottom:22px}
+.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.quote-form label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.11em;
+  text-transform:uppercase;color:var(--moss);font-weight:600}
+.quote-form label span{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted);font-size:11px}
+.quote-form input,.quote-form select,.quote-form textarea{font:inherit;font-size:14px;letter-spacing:normal;
+  text-transform:none;color:var(--ink);padding:11px 12px;border:1px solid var(--line);background:#fff;border-radius:0;
+  transition:border-color var(--t-fast) var(--ease)}
+.quote-form input:focus,.quote-form select:focus,.quote-form textarea:focus{outline:none;border-color:var(--indigo)}
+.quote-wide{grid-column:1 / -1}
+.quote-actions{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:4px}
+.quote-error{grid-column:1 / -1;color:#9c3a2c;font-size:13px;margin:0}
+.quote-ship{grid-column:1 / -1;margin:2px 0 0;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.quote-done{display:grid;gap:12px;padding:8px 0 4px}
+.quote-done p{margin:0;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.quote-done .button{justify-self:start;margin-top:6px}
+.form-honeypot{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* ---------- Assistant ---------------------------------------------------- */
+.assistant-launcher{position:fixed;right:22px;bottom:92px;z-index:860;width:50px;height:50px;border:0;cursor:pointer;
+  background:var(--indigo);color:#fff;display:grid;place-items:center;box-shadow:0 8px 26px rgba(12,28,20,.28);
+  transition:transform var(--t-mid) var(--ease),background var(--t-mid) var(--ease)}
+.assistant-launcher:hover{transform:translateY(-3px)}
+.assistant-launcher.is-open{background:var(--forest)}
+.assistant{position:fixed;right:22px;bottom:152px;z-index:861;width:min(360px,calc(100vw - 44px));
+  background:var(--paper);border:1px solid var(--line);box-shadow:0 26px 70px rgba(12,28,20,.3);
+  display:flex;flex-direction:column;max-height:min(560px,70vh);animation:rise-in .3s var(--ease-out) both}
+.assistant-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;
+  background:var(--bark);color:var(--chalk)}
+.assistant-head strong{display:block;font-size:14px;font-family:'Fraunces',Georgia,serif}
+.assistant-head span{display:block;font-size:10.5px;letter-spacing:.06em;color:var(--sage);margin-top:2px}
+.assistant-head button{background:none;border:0;color:var(--sage);cursor:pointer;display:grid;place-items:center}
+.assistant-head button:hover{color:#fff}
+.assistant-log{flex:1;overflow-y:auto;padding:16px;display:grid;gap:12px;align-content:start}
+.assistant-turn p{margin:0;font-size:13.5px;line-height:1.6;padding:10px 13px}
+.assistant-bot p{background:var(--mist);color:var(--ink);justify-self:start;max-width:92%}
+.assistant-user p{background:var(--forest);color:var(--chalk);justify-self:end;max-width:85%}
+.assistant-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.assistant-links a{font-size:12px;padding:7px 11px;border:1px solid var(--indigo);color:var(--indigo);
+  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.assistant-links a:hover{background:var(--indigo);color:#fff}
+.assistant-options{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px}
+.assistant-options button{font:inherit;font-size:12px;padding:8px 12px;border:1px solid var(--line);
+  background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease)}
+.assistant-options button:hover{border-color:var(--indigo);color:var(--indigo)}
+.assistant-foot{display:flex;border-top:1px solid var(--line)}
+.assistant-foot a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;
+  font-size:12px;letter-spacing:.05em;color:var(--moss);transition:background var(--t-fast) var(--ease)}
+.assistant-foot a:hover{background:var(--mist)}
+.assistant-foot a+a{border-left:1px solid var(--line)}
+
+/* ---------- Mobile hotline bar ------------------------------------------- */
+.hotline-bar{display:none}
+@media(max-width:760px){
+  .hotline-bar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:870;
+    background:var(--bark);border-top:1px solid rgba(199,210,182,.18)}
+  .hotline-bar a,.hotline-bar button{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px 6px;
+    font:inherit;font-size:12px;letter-spacing:.03em;color:var(--chalk);background:none;border:0;cursor:pointer}
+  .hotline-bar a+a,.hotline-bar button{border-left:1px solid rgba(199,210,182,.18)}
+  .whatsapp-float{display:none}
+  .assistant-launcher{bottom:70px;right:16px;width:46px;height:46px}
+  .assistant{bottom:124px;right:16px;max-height:62vh}
+  .shipping-grid{grid-template-columns:1fr;gap:18px}
+  .quote-dialog{padding:26px 20px 22px}
+  .quote-form{grid-template-columns:1fr}
+  body{padding-bottom:50px}
+}
+
+/* ---------- Product gallery ---------------------------------------------- */
+.gallery{display:grid;gap:12px}
+.gallery-main{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--mist)}
+.gallery-main img{object-fit:cover;animation:view-in .5s var(--ease-out) both}
+@keyframes view-in{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:scale(1)}}
+.gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery-thumbs button{position:relative;aspect-ratio:1;border:1px solid var(--line);background:var(--mist);
+  padding:0;cursor:pointer;overflow:hidden;transition:border-color var(--t-mid) var(--ease)}
+.gallery-thumbs button img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform var(--t-mid) var(--ease)}
+.gallery-thumbs button:hover img{transform:scale(1.06)}
+.gallery-thumbs .is-active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.gallery-thumbs button:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+
+/* ---------- Quote blocks -------------------------------------------------- */
+.detail-quote{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px;justify-items:start}
+.detail-ship{margin:0;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--moss)}
+.aside-quote{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:18px 0 26px}
+.aside-quote span{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--moss)}
+
+@media(prefers-reduced-motion:reduce){
+  .assistant,.gallery-main img{animation:none!important}
+}

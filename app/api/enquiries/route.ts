@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 
-const allowedTypes = new Set(["Individual enquiry", "Wholesale enquiry", "Distribution enquiry"]);
+const allowedTypes = new Set([
+  "Individual enquiry", "Wholesale enquiry", "Distribution enquiry",
+  "Quote request", "Bulk order quote",
+]);
 const allowedProducts = new Set([
   "Not sure yet", "Amla Powder", "Reetha Powder", "Shikakai Powder", "Brahmi Powder",
   "Bhringraj Powder", "Ubtan", "Multani Mitti", "5-in-1 Herbal Blend", "Herbal Hair Care",
@@ -24,6 +27,8 @@ export async function POST(request: Request) {
     const type = clean(body.type, 50);
     const product = clean(body.product, 100);
     const message = clean(body.message, 3000);
+    const quantity = clean(body.quantity, 60);
+    const city = clean(body.city, 80);
 
     if (name.length < 2 || !/^[+()\d\s.-]{7,20}$/.test(phone)) {
       return NextResponse.json({ error: "Please enter a valid name and phone number." }, { status: 400 });
@@ -52,7 +57,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         from, to: [to], reply_to: email || undefined,
         subject: `Ivno website enquiry — ${type}`,
-        html: `<h2>New website enquiry</h2><p><b>Name:</b> ${escapeHtml(name)}</p><p><b>Phone:</b> ${escapeHtml(phone)}</p><p><b>Email:</b> ${escapeHtml(email || "Not provided")}</p><p><b>Enquiry type:</b> ${escapeHtml(type)}</p><p><b>Product:</b> ${escapeHtml(product)}</p><p><b>Message:</b><br/>${escapeHtml(message || "No message provided").replace(/\n/g, "<br/>")}</p>`,
+        html: `<h2>New website enquiry</h2><p><b>Name:</b> ${escapeHtml(name)}</p><p><b>Phone:</b> ${escapeHtml(phone)}</p><p><b>Email:</b> ${escapeHtml(email || "Not provided")}</p><p><b>Enquiry type:</b> ${escapeHtml(type)}</p><p><b>Product:</b> ${escapeHtml(product)}</p><p><b>Quantity:</b> ${escapeHtml(quantity || "Not specified")}</p><p><b>City:</b> ${escapeHtml(city || "Not specified")}</p><p><b>Message:</b><br/>${escapeHtml(message || "No message provided").replace(/\n/g, "<br/>")}</p>`,
       }),
     });
     if (!delivery.ok) return NextResponse.json({ error: "We couldn't send your enquiry right now. Please try again shortly." }, { status: 502 });

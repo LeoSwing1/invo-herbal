@@ -8,6 +8,8 @@ import Motes from "@/components/Motes";
 import Settle from "@/components/Settle";
 import HeroLight from "@/components/HeroLight";
 import BotanicalMarquee from "@/components/BotanicalMarquee";
+import ShippingBand from "@/components/ShippingBand";
+import QuoteButton from "@/components/QuoteButton";
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/lib/products";
 
@@ -30,7 +32,7 @@ export default function Home() {
         <p className="eyebrow"><span/> BOTANICAL PERSONAL CARE · IVNO HERBAL COSMETICS</p>
         <h1><Lines onLoad lines={["Come back", <i key="nature">to nature.</i>]} /></h1>
         <p className="hero-lede">Thoughtful herbal essentials inspired by botanical traditions. Discover simple ingredients and everyday rituals for hair and skin care.</p>
-        <div className="hero-actions"><Link className="button button-light" href="/products"><span>Explore the collection</span> <ArrowUpRight size={17}/></Link><Link className="under-link" href="/about">The Ivno philosophy <span>→</span></Link></div>
+        <div className="hero-actions"><Link className="button button-light" href="/products"><span>Explore the collection</span> <ArrowUpRight size={17}/></Link><QuoteButton className="button button-outline" label="Get a quote" /><Link className="under-link" href="/about">The Ivno philosophy <span>→</span></Link></div>
         <div className="hero-assurance"><span><Leaf size={15}/> Botanical inspiration</span><span><CircleCheck size={15}/> Clear product details</span></div>
         <div className="hero-footnote"><span>{products.length} PRODUCTS IN THE COLLECTION</span><span>MAKE EVERY DAY BETTER VIA NATURE</span></div>
       </div>
@@ -44,6 +46,7 @@ export default function Home() {
       </div>
     </section>
     <BotanicalMarquee />
+    <ShippingBand />
 
     <section className="intro-section container"><div className="section-kicker">THE IVNO APPROACH</div><Reveal className="intro-grid"><h2><Lines lines={["Simple rituals.", <i key="roots">Botanical roots.</i>]} /></h2><div><p className="large-copy">Everyday care can feel a little more connected to nature.</p><p className="muted">Ivno Herbal Cosmetics brings together a growing range of herbal powders and personal-care essentials. We believe choosing your routine should begin with clear information, thoughtful presentation and ingredients you can understand.</p><Link href="/about" className="text-link">Get to know Ivno <ArrowUpRight size={16}/></Link></div></Reveal></section>
 
@@ -57,6 +60,6 @@ export default function Home() {
 
     <section className="values-section"><div className="container"><div className="section-kicker">WHAT MATTERS TO US</div><div className="values-heading"><h2><Lines lines={["Care, with", <i key="intention">intention.</i>]} /></h2><p>Our focus is on clear product information, considered presentation and a welcoming experience from discovery to enquiry.</p></div><div className="value-grid"><Reveal delay={0}><article><span className="value-icon"><Sprout/></span><h3>Botanical inspiration</h3><p>Herbal ingredients and traditions are at the heart of our growing collection.</p></article></Reveal><Reveal delay={100}><article><span className="value-icon"><ShieldCheck/></span><h3>Clarity comes first</h3><p>We aim to make ingredients, directions and product details easy to understand.</p></article></Reveal><Reveal delay={200}><article><span className="value-icon"><Sparkles/></span><h3>Everyday rituals</h3><p>Thoughtful essentials designed to find a place in your personal-care routine.</p></article></Reveal></div></div></section>
 
-    <section className="cta-band"><div className="container cta-inner"><div><p className="eyebrow">LET&apos;S CONNECT</p><h2><Lines lines={["Have a product", <i key="mind">in mind?</i>]} /></h2></div><div><p>Our team would be happy to help with product information, availability, bulk requirements and distribution enquiries from across India.</p><Link className="button button-light" href="/contact"><span>Talk to Ivno</span> <ArrowUpRight size={17}/></Link></div></div></section>
+    <section className="cta-band"><div className="container cta-inner"><div><p className="eyebrow">LET&apos;S CONNECT</p><h2><Lines lines={["Have a product", <i key="mind">in mind?</i>]} /></h2></div><div><p>Our team would be happy to help with product information, availability, bulk requirements and distribution enquiries from across India.</p><div className="cta-actions"><Link className="button button-light" href="/contact"><span>Talk to Ivno</span> <ArrowUpRight size={17}/></Link><QuoteButton className="button button-outline-light" label="Get a quote" /></div></div></div></section>
   </>;
 }
